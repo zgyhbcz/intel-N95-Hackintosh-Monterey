@@ -187,3 +187,13 @@ macserial -m Macmini8,1 -n 1 -s 1 --generate
 | OpenCore 菜单中文/用 UEFI Shell 清 NVRAM 项 | `bcfg boot dump` / `bcfg boot rm <N>` |
 
 > 写 U 盘脚本（`elevated_install.ps1`）会：按卷 GUID 直写 ESP、不占用盘符、写前备份 U 盘根目录的 `opencore-*.txt` 到 `oclogs/`、写后比对 config 的 SHA256。需要管理员权限（双击 bat 后点 UAC 的"是"）。
+
+---
+
+## 8. 过程参考的同类案例（N100 / N97）
+
+Alder Lake-N 平台的 N95/N97/N100 小主机在固件、纯 E 核 CPU 和 UHD 核显上与 N95 高度同源，因此本项目在早期定参阶段参考了社区中 N100、N97 的黑苹果案例，再结合本机日志逐项实测收敛，没有直接套用任何一份现成 EFI：
+
+- **N100 案例（`udonsari0101/t8plus-n100-hackintosh`）**：其 `config.plist` 与文档是本项目调整 Booter quirk 的主要参照。`SetupVirtualMap=true`、`EnableWriteUnprotector=true`、`DevirtualiseMmio=false`、`ProtectUefiServices=false` 以及 `LapicKernelPanic`、`AppleCpuPmCfgLock` 等组合来自该机型的 N100 实测配置，解决了本机卡 `EXITBS:START` 的问题（此前照搬 Z690 桌面教程的 quirk 组合不适用）。
+- **N97 等 N100 同级小主机案例**：用于交叉验证 Alder Lake-N 的通用做法——纯 E 核需要 `ProvideCurrentCpuInfo` 与 `AppleXcpmCfgLock`/`AppleCpuPmCfgLock`，ACPI 用 `SSDT-PLUG-ALT.aml` 而非普通 `SSDT-PLUG.aml`，核显走 WhateverXe 路线而禁用 WhateverGreen，SMBIOS 选末代 Intel Mac mini（`Macmini8,1`）。
+- **取舍原则**：参考案例只提供起点。不同 N95/N97/N100 主板的 BIOS、端口和 ACPI 均有差异，本仓库最终值以本机 DEBUG 日志（`opencore-*.txt`）、`ocvalidate` 和实物测试为准；与参考案例的逐项差异见 `docs/N95黑苹果-配置与进展.md` 第九节。
