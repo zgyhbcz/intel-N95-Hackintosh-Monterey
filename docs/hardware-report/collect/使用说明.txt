@@ -1,0 +1,43 @@
+N95 硬件信息采集工具 使用说明
+================================
+
+目录内容
+--------
+collect_n95_info.ps1  采集脚本（UTF-8 带 BOM）
+collect_n95_info.bat  双击启动器（会自动请求管理员权限）
+
+怎么用
+------
+1. 把整个 collect 文件夹拷到 U 盘根目录（或 N95 上任意位置）。
+2. 在 N95 上进入 Windows，打开该文件夹，双击 collect_n95_info.bat。
+   - 若弹出“用户账户控制”，点“是”。
+   - 等待黑窗口跑完（约 10-30 秒），出现“报告已保存到 …”，按回车关闭。
+3. 生成的 N95-HardwareReport-日期时间.txt 就保存在同一文件夹里。
+4. 把该 txt 拷回 U 盘，插回原来的电脑，放到 D:\macOS-N95\collect\ 下 ;
+   或者直接把 txt 全文复制粘贴到对话里（约 20 KB）。
+
+报告包含什么
+------------
+0 系统/BIOS 版本、UEFI 启动方式、Secure Boot、TPM、BitLocker
+1 CPU 型号/核心/缓存
+2 内存插槽、类型（DDR4/LPDDR5）、频率、型号
+3 显卡 PCI ID、显示控制器、显示器 EDID
+4 全部 PCI 设备（VEN/DEV/SUBSYS）← OpenCore 配置最关键
+5 声卡编解码器（HDAUDIO VEN/DEV）← AppleALC layout-id 依据
+6 有线/无线网卡、蓝牙的 PCI ID 与型号
+7 存储控制器（含 RAID/VMD 线索）、硬盘、分区表、EFI 分区、剩余空间
+8 USB 控制器
+9 ACPI 设备与 ACPI 表签名（DSDT/SSDT 等）
+10 异常设备
+
+如果 N95 上没有 Windows
+-----------------------
+可以进任意 Windows PE（本工具同样能跑，部分依赖 WMI 的项目可能缺失），
+或用 Linux Live USB 执行下面命令并把输出保存到 U 盘：
+  sudo lspci -nnvv > /mnt/usb/lspci.txt
+  sudo dmidecode > /mnt/usb/dmidecode.txt
+  lsblk -o NAME,SIZE,FSTYPE,PARTTYPENAME,MOUNTPOINT > /mnt/usb/lsblk.txt
+  ls /sys/bus/acpi/devices > /mnt/usb/acpi-devices.txt
+  cat /proc/cmdline >> /mnt/usb/lsblk.txt
+另外还需要你在 BIOS 里截图或记录：Secure Boot、CSM、SATA 模式（AHCI/RAID）、
+VMD、DVMT / 显存大小、Above 4G、Resizable BAR、IOMMU/VT-d 的当前状态。

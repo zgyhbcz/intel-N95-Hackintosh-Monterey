@@ -124,6 +124,7 @@ macserial -m Macmini8,1 -n 1 -s 1 --generate
 │   ├── 使用说明.md              写盘脚本与日常使用说明
 │   ├── 下载清单与校验.md        所需镜像/工具来源与 SHA256
 │   ├── 版本与MD5清单.md         镜像/工具/驱动包/EFI 的版本与 MD5（含 kext 逐个二进制）
+│   ├── hardware-report/         原始硬件报告（已脱敏）+ 采集脚本
 │   └── 烧录U盘步骤.md           写安装 U 盘流程
 ├── install_efi_to_usb.bat      双击 → 自动提权 → 把 EFI 写入 U 盘 ESP（按卷 GUID，无需盘符）
 ├── install_efi_to_usb.ps1

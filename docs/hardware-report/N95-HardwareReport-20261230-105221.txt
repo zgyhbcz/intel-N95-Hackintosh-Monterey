@@ -1,0 +1,227 @@
+N95 迷你主机硬件信息采集报告（已脱敏）
+采集时间: 2026-12-30 10:52:21
+脱敏说明：计算机名、系统 UUID、网卡/蓝牙 MAC、硬盘与 U 盘序列号、音频端点 GUID 已替换为占位符；其余（PCI ID、ACPI 设备、EDID 型号、分区结构等）为原始报告内容。
+采集工具：collect_n95_info.ps1（见本目录 collect/），采集于 Windows 10 19045。
+计算机名: <HOSTNAME>
+当前权限: 管理员
+
+============================================================================
+## 0. 系统与固件概览
+============================================================================
+厂商 / 型号 :   / ADL-N
+产品名称    : ADL-N   (Version  )
+系统 UUID   : <REDACTED-UUID>
+主板        :   ADL-N Prod
+BIOS        : American Megatrends International, LLC. 5.27   日期: 04/13/2023 08:00:00
+操作系统    : Microsoft Windows 10 专业版  10.0.19045  Build 19045  (64 位)
+物理内存    : 7.71 GB
+启动方式    : UEFI
+Secure Boot : False
+TPM         : 存在=True  就绪=True  启用=True
+BitLocker   : C:  状态=FullyDecrypted  保护=Off  加密=0%
+BitLocker   : D:  状态=FullyDecrypted  保护=Off  加密=0%
+
+============================================================================
+## 1. 处理器 CPU
+============================================================================
+名称      : Intel(R) N95
+厂商      : GenuineIntel   插槽: U3E1
+核心/线程 : 4 核 / 4 线程
+频率      : 当前 1700 MHz / 最高 1700 MHz
+架构      : 9   系列/型号/步进: 1//
+ProcessorId: BFEBFBFF000B06E0
+L2 缓存   : 2048 KB   L3 缓存: 6144 KB
+
+============================================================================
+## 2. 内存（插槽、类型、频率）
+============================================================================
+内存插槽总数: 8   最大容量: 40 GB
+条: Controller0-ChannelA | 容量 2 GB | 类型 LPDDR5 | 标称 6400 MT/s | 实际 4800 MT/s | 厂商 Micron Technology | 型号                      | 位宽 16 | 形态 0
+条: Controller0-ChannelB | 容量 2 GB | 类型 LPDDR5 | 标称 6400 MT/s | 实际 4800 MT/s | 厂商 Micron Technology | 型号                      | 位宽 16 | 形态 0
+条: Controller0-ChannelC | 容量 2 GB | 类型 LPDDR5 | 标称 6400 MT/s | 实际 4800 MT/s | 厂商 Micron Technology | 型号                      | 位宽 16 | 形态 0
+条: Controller0-ChannelD | 容量 2 GB | 类型 LPDDR5 | 标称 6400 MT/s | 实际 4800 MT/s | 厂商 Micron Technology | 型号                      | 位宽 16 | 形态 0
+
+============================================================================
+## 3. 显卡 / 显示
+============================================================================
+
+-- Win32_VideoController --
+名称: Todesk Virtual Display Adapter
+  PNPDeviceID: ROOT\DISPLAY\0000
+  驱动: 16.44.2.509  日期: 04/24/2023 08:00:00  状态: OK
+  当前分辨率: x @ Hz   显存(报告值): 
+名称: Intel(R) UHD Graphics
+  PNPDeviceID: PCI\VEN_8086&DEV_46D2&SUBSYS_00000000&REV_00\3&11583659&0&10
+  驱动: 32.0.101.7088  日期: 06/17/2026 08:00:00  状态: OK
+  当前分辨率: 1920x1080 @ 60Hz   显存(报告值): 2147479552
+
+-- 显示类 PnP 设备 --
+OK | Todesk Virtual Display Adapter | ROOT\DISPLAY\0000
+OK | Intel(R) UHD Graphics | PCI\VEN_8086&DEV_46D2&SUBSYS_00000000&REV_00\3&11583659&0&10
+
+-- 显示器 EDID 信息 --
+显示器: TTR P34UG PLUS  序列: 0000000000000  年份: 2026  实例: DISPLAY\TTR920C\4&2f49258a&1&UID28726_0
+桌面显示器: 默认监视器 | PNPDeviceID:  | 分辨率: x
+桌面显示器: 通用即插即用监视器 | PNPDeviceID: DISPLAY\TTR920C\4&2F49258A&1&UID28726 | 分辨率: x
+
+============================================================================
+## 4. 全部 PCI 设备（VEN/DEV/SUBSYS 是 OpenCore 配置的关键）
+============================================================================
+[Display] Intel(R) UHD Graphics || PCI\VEN_8086&DEV_46D2&SUBSYS_00000000&REV_00\3&11583659&0&10
+[HDC] 标准 SATA AHCI 控制器 || PCI\VEN_8086&DEV_54D3&SUBSYS_00000000&REV_00\3&11583659&0&B8
+[Net] Intel(R) Dual Band Wireless-AC 7265 || PCI\VEN_8086&DEV_095A&SUBSYS_90108086&REV_59\4&297532A&0&00E3
+[Net] Realtek PCIe GbE Family Controller || PCI\VEN_10EC&DEV_8168&SUBSYS_012310EC&REV_15\4&F791BBC&0&00E6
+[Net] Realtek PCIe GbE Family Controller #2 || PCI\VEN_10EC&DEV_8168&SUBSYS_012310EC&REV_15\4&2E2E045A&0&00E0
+[SDHost] Intel SD 主控制器 || PCI\VEN_8086&DEV_54C4&SUBSYS_00000000&REV_00\3&11583659&0&D0
+[System]  LPC/eSPI - 5482 || PCI\VEN_8086&DEV_5482&SUBSYS_00000000&REV_00\3&11583659&0&F8
+[System]  PCI Express Root Port #3 - 54BA || PCI\VEN_8086&DEV_54BA&SUBSYS_00000000&REV_00\3&11583659&0&E0
+[System]  PCI Express Root Port #4 - 54BB || PCI\VEN_8086&DEV_54BB&SUBSYS_00000000&REV_00\3&11583659&0&E3
+[System]  PCI Express Root Port #7 - 54BE || PCI\VEN_8086&DEV_54BE&SUBSYS_00000000&REV_00\3&11583659&0&E6
+[System]  Shared SRAM - 54EF || PCI\VEN_8086&DEV_54EF&SUBSYS_00000000&REV_00\3&11583659&0&A2
+[System]  SMBus - 54A3 || PCI\VEN_8086&DEV_54A3&SUBSYS_00000000&REV_00\3&11583659&0&FC
+[System]  SPI (flash) Controller - 54A4 || PCI\VEN_8086&DEV_54A4&SUBSYS_00000000&REV_00\3&11583659&0&FD
+[System] High Definition Audio 控制器 || PCI\VEN_8086&DEV_54C8&SUBSYS_12401C6C&REV_00\3&11583659&0&FB
+[System] Intel(R) Host Bridge/DRAM Registers - 4618 || PCI\VEN_8086&DEV_4618&SUBSYS_00000000&REV_00\3&11583659&0&00
+[System] Intel(R) Management Engine Interface #1 || PCI\VEN_8086&DEV_54E0&SUBSYS_00000000&REV_00\3&11583659&0&B0
+[System] Intel(R) Serial IO I2C Host Controller - 54E8 || PCI\VEN_8086&DEV_54E8&SUBSYS_00000000&REV_00\3&11583659&0&A8
+[System] Intel(R) Serial IO SPI Host Controller - 54AB || PCI\VEN_8086&DEV_54AB&SUBSYS_00000000&REV_00\3&11583659&0&F3
+[System] Intel(R) Serial IO UART Host Controller - 54A8 || PCI\VEN_8086&DEV_54A8&SUBSYS_00000000&REV_00\3&11583659&0&F0
+[System] 性能监视器 || PCI\VEN_8086&DEV_467D&SUBSYS_00000000&REV_01\3&11583659&0&50
+[USB] Intel(R) USB 3.10 可扩展主机控制器 - 1.20 (Microsoft) || PCI\VEN_8086&DEV_54ED&SUBSYS_00000000&REV_00\3&11583659&0&A0
+
+============================================================================
+## 5. 声卡 / 音频编解码器
+============================================================================
+
+-- HDAUDIO 音频编解码器（决定 AppleALC layout-id） --
+OK | Realtek High Definition Audio | HDAUDIO\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_1C6C1240&REV_1001\4&38B609BB&0&0001
+OK | HD Audio Driver for Display Audio | HDAUDIO\SUBFUNC_01&VEN_8086&DEV_281C&NID_0001&SUBSYS_00000000&REV_1000\5&46C3766&0&0002&00000020
+OK | HD Audio Driver for Display Audio | HDAUDIO\SGPC_FUNC_01&VEN_8086&DEV_281C&SUBSYS_80860101&REV_1000\4&38B609BB&0&0201
+
+-- 音频类设备 / 控制器 --
+OK | [MEDIA] Realtek High Definition Audio | HDAUDIO\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_1C6C1240&REV_1001\4&38B609BB&0&0001
+OK | [AudioEndpoint] P34UG PLUS (HD Audio Driver for Display Audio) | SWD\MMDEVAPI\{0.0.0.00000000}.{REDACTED-AUDIO-ENDPOINT-GUID}
+OK | [MEDIA] HD Audio Driver for Display Audio | HDAUDIO\SUBFUNC_01&VEN_8086&DEV_281C&NID_0001&SUBSYS_00000000&REV_1000\5&46C3766&0&0002&00000020
+OK | [MEDIA] HD Audio Driver for Display Audio | HDAUDIO\SGPC_FUNC_01&VEN_8086&DEV_281C&SUBSYS_80860101&REV_1000\4&38B609BB&0&0201
+
+============================================================================
+## 6. 网络（有线 / 无线 / 蓝牙）
+============================================================================
+
+-- Win32_NetworkAdapter (物理网卡) --
+Realtek PCIe GbE Family Controller | PCI\VEN_10EC&DEV_8168&SUBSYS_012310EC&REV_15\4&F791BBC&0&00E6 | MAC XX:XX:XX:XX:XX:01 | 连接名 以太网
+Realtek PCIe GbE Family Controller #2 | PCI\VEN_10EC&DEV_8168&SUBSYS_012310EC&REV_15\4&2E2E045A&0&00E0 | MAC XX:XX:XX:XX:XX:02 | 连接名 以太网 2
+Intel(R) Dual Band Wireless-AC 7265 | PCI\VEN_8086&DEV_095A&SUBSYS_90108086&REV_59\4&297532A&0&00E3 | MAC XX:XX:XX:XX:XX:03 | 连接名 WLAN
+Bluetooth Device (Personal Area Network) | BTH\MS_BTHPAN\6&31DC67F4&0&2 | MAC XX:XX:XX:XX:XX:04 | 连接名 蓝牙网络连接
+
+-- PnP Net 类设备 --
+OK | WAN Miniport (PPPOE) | SWD\MSRRAS\MS_PPPOEMINIPORT
+OK | WAN Miniport (PPTP) | SWD\MSRRAS\MS_PPTPMINIPORT
+OK | WAN Miniport (IKEv2) | SWD\MSRRAS\MS_AGILEVPNMINIPORT
+OK | Realtek PCIe GbE Family Controller | PCI\VEN_10EC&DEV_8168&SUBSYS_012310EC&REV_15\4&F791BBC&0&00E6
+OK | Microsoft Kernel Debug Network Adapter | ROOT\KDNIC\0000
+OK | Realtek PCIe GbE Family Controller #2 | PCI\VEN_10EC&DEV_8168&SUBSYS_012310EC&REV_15\4&2E2E045A&0&00E0
+OK | WAN Miniport (Network Monitor) | SWD\MSRRAS\MS_NDISWANBH
+OK | WAN Miniport (IP) | SWD\MSRRAS\MS_NDISWANIP
+OK | WAN Miniport (SSTP) | SWD\MSRRAS\MS_SSTPMINIPORT
+OK | Microsoft Wi-Fi Direct Virtual Adapter | {5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\VWIFIMP_WFD\5&14BF7786&0&11
+OK | Microsoft Wi-Fi Direct Virtual Adapter #2 | {5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\VWIFIMP_WFD\5&14BF7786&0&12
+OK | Intel(R) Dual Band Wireless-AC 7265 | PCI\VEN_8086&DEV_095A&SUBSYS_90108086&REV_59\4&297532A&0&00E3
+OK | Bluetooth Device (Personal Area Network) | BTH\MS_BTHPAN\6&31DC67F4&0&2
+OK | WAN Miniport (IPv6) | SWD\MSRRAS\MS_NDISWANIPV6
+OK | WAN Miniport (L2TP) | SWD\MSRRAS\MS_L2TPMINIPORT
+
+-- 蓝牙设备 --
+OK | 英特尔(R) 无线 Bluetooth(R) | USB\VID_8087&PID_0A2A\5&C99FFEC&0&8
+OK | Microsoft 蓝牙 LE 枚举器 | BTH\MS_BTHLE\6&31DC67F4&0&3
+OK | Microsoft 蓝牙枚举器 | BTH\MS_BTHBRB\6&31DC67F4&0&1
+OK | Bluetooth Device (RFCOMM Protocol TDI) | BTH\MS_RFCOMM\6&31DC67F4&0&0
+
+============================================================================
+## 7. 存储（控制器 / 硬盘 / 分区 / EFI 分区）
+============================================================================
+
+-- 存储控制器（SCSIAdapter / HDC / 含 RAID、VMD 线索） --
+OK | [SCSIAdapter] Microsoft 存储空间控制器 | ROOT\SPACEPORT\0000
+OK | [HDC] 标准 SATA AHCI 控制器 | PCI\VEN_8086&DEV_54D3&SUBSYS_00000000&REV_00\3&11583659&0&B8
+
+-- Win32_DiskDrive --
+磁盘 0: CT480BX500SSD1 | 接口 IDE | 大小 447.13 GB | SCSI\DISK&VEN_&PROD_CT480BX500SSD1\4&7FB6CAC&0&010000 | 序列 <REDACTED-SSD-SERIAL>
+磁盘 1: JMicron Tech USB Device | 接口 USB | 大小 119.19 GB | USBSTOR\DISK&VEN_JMICRON&PROD_TECH&REV_8101\<REDACTED-USB-SERIAL>&0 | 序列 <REDACTED-USB-SERIAL>
+
+-- Get-Disk（分区表类型、总线类型） --
+磁盘 0: CT480BX500SSD1 | 分区表 GPT | 总线 SATA | 大小 447.13 GB | 状态 Online | 序列 <REDACTED-SSD-SERIAL>
+磁盘 1: JMicron Tech | 分区表 MBR | 总线 USB | 大小 119.2 GB | 状态 Online | 序列 <REDACTED-USB-SERIAL>
+
+-- Get-Partition（各磁盘分区，含 EFI 分区） --
+磁盘 0 分区 1: 盘符=- | 类型={c12a7328-f81f-11d2-ba4b-00a0c93ec93b} | 大小=300 MB | 偏移=0 GB | IsBoot=False IsSystem=True
+磁盘 0 分区 2: 盘符=- | 类型={e3c9e316-0b5c-4db8-817d-f92df00215ae} | 大小=128 MB | 偏移=0.29 GB | IsBoot=False IsSystem=False
+磁盘 0 分区 3: 盘符=C | 类型={ebd0a0a2-b9e5-4433-87c0-68b6b72699c7} | 大小=457433.8 MB | 偏移=0.42 GB | IsBoot=True IsSystem=False
+磁盘 1 分区 1: 盘符=D | 类型= | 大小=121456 MB | 偏移=0.29 GB | IsBoot=False IsSystem=False
+磁盘 1 分区 2: 盘符=- | 类型= | 大小=298 MB | 偏移=118.9 GB | IsBoot=False IsSystem=False
+
+-- Get-Volume（各卷容量与剩余空间） --
+盘符 D: 文件系统=exFAT | 卷标=WEPE128G | 总大小=118.49 GB | 剩余=117.37 GB
+盘符 -: 文件系统=FAT32 | 卷标= | 总大小=0.29 GB | 剩余=0.26 GB
+盘符 C: 文件系统=NTFS | 卷标=系统 | 总大小=446.71 GB | 剩余=357.97 GB
+
+============================================================================
+## 8. USB 控制器
+============================================================================
+OK | [USB] Intel(R) USB 3.10 可扩展主机控制器 - 1.20 (Microsoft) | PCI\VEN_8086&DEV_54ED&SUBSYS_00000000&REV_00\3&11583659&0&A0
+OK | [USB] USB 大容量存储设备 | USB\VID_152D&PID_0562\<REDACTED-USB-SERIAL>
+OK | [USB] USB 根集线器(USB 3.0) | USB\ROOT_HUB30\4&1258FED8&0&0
+OK | [USB] Realtek USB 2.0 Card Reader | USB\VID_0BDA&PID_0129\<REDACTED-READER-SERIAL>
+
+============================================================================
+## 9. ACPI 设备（判断需要哪些 SSDT / 补丁）
+============================================================================
+
+-- ACPI\* 设备列表 --
+OK | ACPI 处理器聚合器 | ACPI\ACPI000C\2&DABA3FF&1
+OK | ACPI 唤醒警报 | ACPI\ACPI000E\2&DABA3FF&1
+OK | ANX TypeC | ACPI\ANX7447\4&30A1ABC4&0
+OK | ACPI 固定功能按钮 | ACPI\FIXEDBUTTON\2&DABA3FF&1
+OK | Intel(R) N95 | ACPI\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_190_-_INTEL(R)_N95\0
+OK | Intel(R) N95 | ACPI\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_190_-_INTEL(R)_N95\1
+OK | Intel(R) N95 | ACPI\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_190_-_INTEL(R)_N95\2
+OK | Intel(R) N95 | ACPI\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_190_-_INTEL(R)_N95\3
+OK | Intel(R) Power Engine Plug-in | ACPI\INT33A1\1
+OK | 母板资源 | ACPI\INT340E\2&DABA3FF&1
+OK | Intel(R) Serial IO GPIO Host Controller - INTC1057 | ACPI\INTC1057\2&DABA3FF&1
+OK | 母板资源 | ACPI\INTC1099\4&68FE8F8&0
+OK | 受信任的平台模块 2.0 | ACPI\MSFT0101\1
+OK | 可编程中断控制器 | ACPI\PNP0000\4&68FE8F8&0
+OK | 系统计时器 | ACPI\PNP0100\4&68FE8F8&0
+OK | 高精度事件计时器 | ACPI\PNP0103\0
+OK | PCI Express 根复合体 | ACPI\PNP0A08\0
+OK | 母板资源 | ACPI\PNP0C02\0
+OK | 母板资源 | ACPI\PNP0C02\1
+OK | 母板资源 | ACPI\PNP0C02\2
+OK | 母板资源 | ACPI\PNP0C02\5
+OK | 母板资源 | ACPI\PNP0C02\IOTRAPS
+OK | 母板资源 | ACPI\PNP0C02\ISCLK
+OK | ACPI 风扇 | ACPI\PNP0C0B\0
+OK | ACPI 风扇 | ACPI\PNP0C0B\1
+OK | ACPI 风扇 | ACPI\PNP0C0B\2
+OK | ACPI 风扇 | ACPI\PNP0C0B\3
+OK | ACPI 风扇 | ACPI\PNP0C0B\4
+OK | ACPI 电源按钮 | ACPI\PNP0C0C\2&DABA3FF&1
+OK | ACPI 睡眠按钮 | ACPI\PNP0C0E\2&DABA3FF&1
+OK | Microsoft Windows Management Interface for ACPI | ACPI\PNP0C14\DSARDEV
+OK | Microsoft Windows Management Interface for ACPI | ACPI\PNP0C14\TESTDEV
+OK | ACPI 热区域 | ACPI\THERMALZONE\TZ00
+
+-- 固件 ACPI 表签名（DSDT / SSDT / FADT 等） --
+DSDT: ALASKA
+SSDT: PmaxDv
+FADT: ALASKA
+FACS: 
+RSDT: ALASKA
+
+============================================================================
+## 10. 异常设备（有黄色感叹号 / 未装驱动）
+============================================================================
+  （无异常设备，全部正常）
+
+（报告结束）
