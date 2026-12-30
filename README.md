@@ -41,20 +41,38 @@ reboot
 
 ## 2. 硬件与 BIOS
 
+**整机硬件**（本机为杂牌 N95 迷你主机，硬件 ID 均来自 Windows 硬件报告与本机日志）
+
 | 项 | 值 |
 |---|---|
-| CPU | Intel N95（Alder Lake-N，4×E 核，无 HT） |
-| 核显 | Intel UHD Graphics 16 EU，PCI `8086:46D2` |
-| 内存 | 8 GB |
-| 硬盘 | Crucial CT480BX500SSD1 480 GB（GPT：314.6 MB ESP + 134.2 MB MSR + APFS 容器） |
-| 有线网卡 | Realtek RTL8168 ×2 |
-| 无线 | Intel 7265（AirportItlwm + HeliPort，或匹配版本） |
-| 蓝牙 | `8087:0A2A`（IntelBluetoothFirmware + IntelBTPatcher + BlueToolFixup） |
-| 声卡 | Realtek ALC269（3.5mm 口已坏，未装 AppleALC） |
-| 显示器 | 32 寸 4K，接主机 **DP 口**（经 DP 线），HiDPI 2560×1440@60 |
+| 机型 / BIOS | 主板 `ADL-N Prod`；AMI BIOS 5.27（2023-04-13）；纯 UEFI 启动 |
+| CPU | Intel N95（Alder Lake-N，**4 核 4 线程纯 E 核**，基频 1.7 GHz，无超线程；CPUID `B06E0`） |
+| 内存 | 8 GB LPDDR5-4800（Micron，板载 4×2 GB） |
+| 核显 | Intel UHD Graphics，16 EU；**PCI `8086:46D2`**，PCI 路径 `PciRoot(0x0)/Pci(0x2,0x0)` |
+| 硬盘 | Crucial **CT480BX500SSD1** 480 GB SATA（SATA 控制器 `8086:54D3`，AHCI，无 VMD）；GPT：314.6 MB ESP + 134.2 MB MSR + APFS 容器 |
+| 有线网卡 | Realtek **RTL8168 ×2**（`10EC:8168`），驱动 `RealtekRTL8111.kext` |
+| 无线网卡 | Intel Dual Band Wireless-AC **7265**（`8086:095A`），驱动 `AirportItlwm 2.3.0`（Monterey 版）；客户端 HeliPort 需自行安装 |
+| 蓝牙 | Intel 蓝牙 `8087:0A2A`（IntelBluetoothFirmware 2.4.0 + IntelBTPatcher 2.4.0 + BlueToolFixup 2.7.2） |
+| USB 控制器 | 单颗 Intel USB 3.10 xHCI **`8086:54ED`**（`XHCI@14`，设备路径 `_SB.PCI0.XHC`）；USB 2.0 口可用（安装阶段 U 盘插黑色 USB 2.0 口） |
+| 声卡 | Realtek ALC269（`HDAUDIO VEN_10EC&DEV_0269`）；**3.5mm 接口物理损坏**，不安装 AppleALC |
+| 视频输出 | ① 原生 **DP 口**：加速 + HiDPI 正常，**唯一推荐接法**；② 板载 **HDMI**：WhateverXe 下颜色错乱，不用；③ **USB-C（DP Alt Mode）**：无加速，不用 |
+| 显示器 | 32 寸 4K（EDID 名 `U320U`），DP 线接主机 DP 口，HiDPI“看起来像 2560×1440 @ 60Hz”；另有一台 34 寸带鱼屏 TTR P34UG PLUS 用于早前 HDMI 测试 |
 | SMBIOS | **Macmini8,1**（最后一代 Intel Mac mini） |
 
-**BIOS 关键项**：CSM 关、Secure Boot 关、VT-d 关、Above 4G 开、SATA AHCI、DVMT 96 MB、ACPI Sleep = Suspend Disabled、Turbo / Fan Full On。
+**BIOS 关键项**（若 BIOS 被重置，按此核对）
+
+| 设置 | 值 |
+|---|---|
+| Secure Boot / CSM | Disabled / Disabled（纯 UEFI） |
+| VT-d / VMD | Disabled / 无此选项（SATA 走 AHCI） |
+| Above 4G Decoding | Enabled |
+| DVMT Pre-Allocated | **96 MB**（原 128 MB，手工改为 96 MB） |
+| Resizable BAR | Disabled |
+| XHCI Hand-off | Enabled |
+| ACPI Sleep State | Suspend Disabled |
+| CPU | Turbo Mode Enabled、Boot Performance Mode = Turbo Performance、C-States Enabled、CPU Fan = Full On Mode |
+
+更细的原始硬件 ID（PCI 设备、USB 路径、Windows 硬件报告位置等）见 `docs/N95黑苹果-配置与进展.md` 第二节。
 
 ---
 
