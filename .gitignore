@@ -1,0 +1,5 @@
+elevated_install.log
+oclogs/
+*.log
+Thumbs.db
+.DS_Store
