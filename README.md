@@ -2,6 +2,8 @@
 
 Intel **N95**（Alder Lake-N，UHD 16EU）小主机运行 **macOS Monterey 12.7.6** 的完整 OpenCore EFI、双系统安装脚本与踩坑记录。核显由 **WhateverXe 0.9.0 + WhateverXe-Graphics 0.4.6** 驱动（带 Metal 加速与 HiDPI），**不使用 WhateverGreen**。
 
+> 仓库：<https://github.com/zgyhbcz/intel-N95-Hackintosh-Monterey> ｜ 移植到其他 Alder Lake-N 主板时请重新生成 SMBIOS 四码（见第 5 节）。
+
 > 仅用于学习、研究与自己动手的自用折腾。本项目**不包含** macOS 镜像、第三方 pkg 与任何 Apple 版权内容；kext 版权归各上游项目所有（见 [NOTICE.md](NOTICE.md)）。
 
 ---
