@@ -1,6 +1,6 @@
 # intel-N95-Hackintosh-Monterey
 
-Intel **N95**（Alder Lake-N，UHD 16EU）小主机运行 **macOS Monterey 12.7.6** 的完整 OpenCore EFI、双系统安装脚本与踩坑记录。核显由 **WhateverXe 0.9.0 + WhateverXe-Graphics 0.4.6** 驱动（带 Metal 加速与 HiDPI），**不使用 WhateverGreen**。
+Intel **N95**（Alder Lake-N，UHD 16EU）小主机运行 **macOS Monterey 12.7.6** 的完整 OpenCore EFI、安装脚本与踩坑记录（**单盘单 macOS**，不含 Windows 双系统内容）。核显由 **WhateverXe 0.9.0 + WhateverXe-Graphics 0.4.6** 驱动（带 Metal 加速与 HiDPI），**不使用 WhateverGreen**。
 
 > 仓库：<https://github.com/zgyhbcz/intel-N95-Hackintosh-Monterey> ｜ 移植到其他 Alder Lake-N 主板时请重新生成 SMBIOS 四码（见第 5 节）。
 
@@ -9,6 +9,8 @@ Intel **N95**（Alder Lake-N，UHD 16EU）小主机运行 **macOS Monterey 12.7.
 ---
 
 ## 1. 这套 EFI 是什么状态
+
+> **范围说明**：本机现为 **480G SATA SSD 单盘 + 单 macOS**（原预装 Windows 已删除，重装 Windows 双系统未成功，仓库不含任何双系统内容）。主机 **M.2 接口物理损坏**，未安装过 M.2 硬盘，NVMe 相关路径未做测试。
 
 **已验证可用（装好并日常使用）**
 
@@ -43,7 +45,7 @@ reboot
 
 ## 2. 硬件与 BIOS
 
-**整机硬件**（本机为杂牌 N95 迷你主机，硬件 ID 均来自 Windows 硬件报告与本机日志）
+**整机硬件**（本机为杂牌 N95 迷你主机，硬件 ID 均来自装机前采集的原始硬件报告与本机日志）
 
 | 项 | 值 |
 |---|---|
@@ -51,7 +53,7 @@ reboot
 | CPU | Intel N95（Alder Lake-N，**4 核 4 线程纯 E 核**，基频 1.7 GHz，无超线程；CPUID `B06E0`） |
 | 内存 | 8 GB LPDDR5-4800（Micron，板载 4×2 GB） |
 | 核显 | Intel UHD Graphics，16 EU；**PCI `8086:46D2`**，PCI 路径 `PciRoot(0x0)/Pci(0x2,0x0)` |
-| 硬盘 | Crucial **CT480BX500SSD1** 480 GB SATA（SATA 控制器 `8086:54D3`，AHCI，无 VMD）；GPT：314.6 MB ESP + 134.2 MB MSR + APFS 容器 |
+| 硬盘 | **480G SATA SSD**（SATA 控制器 `8086:54D3`，AHCI，无 VMD）；GPT：314.6 MB ESP + 134.2 MB MSR + APFS 容器（单 macOS）。**M.2 接口物理损坏，未安装 M.2/NVMe 硬盘、未做相关测试** |
 | 有线网卡 | Realtek **RTL8168 ×2**（`10EC:8168`），驱动 `RealtekRTL8111.kext` |
 | 无线网卡 | Intel Dual Band Wireless-AC **7265**（`8086:095A`），驱动 `AirportItlwm 2.3.0`（Monterey 版）；客户端 HeliPort 需自行安装 |
 | 蓝牙 | Intel 蓝牙 `8087:0A2A`（IntelBluetoothFirmware 2.4.0 + IntelBTPatcher 2.4.0 + BlueToolFixup 2.7.2） |
@@ -74,7 +76,7 @@ reboot
 | ACPI Sleep State | Suspend Disabled |
 | CPU | Turbo Mode Enabled、Boot Performance Mode = Turbo Performance、C-States Enabled、CPU Fan = Full On Mode |
 
-更细的原始硬件 ID（PCI 设备、USB 路径、Windows 硬件报告位置等）见 `docs/N95黑苹果-配置与进展.md` 第二节。
+更细的原始硬件 ID（PCI 设备、USB 路径、原始硬件报告等）见 `docs/N95黑苹果-配置与进展.md` 第二节。
 
 ---
 

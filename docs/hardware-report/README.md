@@ -1,6 +1,6 @@
 # 原始硬件报告（已脱敏）
 
-本目录是 N95 主机在 **Windows 10（19045）** 下用 `collect_n95_info.ps1` 采集的原始硬件报告，是 `README.md` 硬件表与 `docs/N95黑苹果-配置与进展.md` 第二节的**一手依据**。
+本目录是 N95 主机装机前在原 Windows 10（19045）环境下用 `collect_n95_info.ps1` 采集的原始硬件报告，是 `README.md` 硬件表与 `docs/N95黑苹果-配置与进展.md` 第二节的**一手依据**。
 
 | 文件 | 说明 |
 |---|---|
@@ -16,6 +16,7 @@
 | 计算机名（原为中文主机名） | → `<HOSTNAME>` |
 | 系统 UUID | → `<REDACTED-UUID>` |
 | 两张有线网卡、无线网卡、蓝牙 PAN 的 MAC | → `XX:XX:XX:XX:XX:01` ~ `04`（保留顺序，可区分设备） |
+| SSD 具体型号 | → `<480G SATA SSD>`（只保留容量与接口，设备实例 ID 同步替换） |
 | SSD 序列号（SMART / 设备序列） | → `<REDACTED-SSD-SERIAL>` |
 | U 盘（JMicron 桥）序列号与设备实例 ID | → `<REDACTED-USB-SERIAL>` |
 | 读卡器 USB 序列号 | → `<REDACTED-READER-SERIAL>` |
@@ -35,4 +36,4 @@
 - **内存**：LPDDR5-4800，Micron 4×2 GB 板载（报告显示 8 个插槽位，其中 4 个有值）。
 - **启动环境**：报告采集时 Secure Boot=False、UEFI 启动、BitLocker 已解密。
 
-> 报告采集于装机之前，其中"磁盘 1 / D: 卷标 WEPE128G"是当时挂着的 PE U 盘；当前磁盘布局（SSD EFI + MSR + APFS、Windows 分区已删除）以 `docs/N95黑苹果-配置与进展.md` 为准。
+> 报告采集于装机之前（当时机器上还是原预装 Windows 10），其中"磁盘 1 / D: 卷标 WEPE128G"是当时挂着的 PE U 盘；当前为 **480G SATA SSD 单盘 + 单 macOS（EFI + MSR + APFS 容器），无 Windows 分区与双系统**。另：主机 **M.2 接口物理损坏**，未安装 M.2 硬盘测试。详细以 `docs/N95黑苹果-配置与进展.md` 为准。

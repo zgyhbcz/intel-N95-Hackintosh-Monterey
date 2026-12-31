@@ -115,7 +115,7 @@
 2. 开机立刻连按启动菜单键（这类 N95 小主机通常是 **Esc** 或 **F7**，屏幕底部会有提示），选 **UEFI: 你的U盘型号** 回车。
 3. 看到 OpenCore 图标菜单 → 选 **Install macOS Monterey**。
    - 没出现安装项：先选 **Reset NVRAM** 重启一次再进；或在 config 中开启 ShowPicker。
-4. 进到「macOS 实用工具」→ 先选语言 → **磁盘工具** 分区（给 macOS 留出独立空间，不要动 Windows 分区），再回到主界面选 **安装 macOS Monterey**。
+4. 进到「macOS 实用工具」→ 先选语言 → **磁盘工具** 抹掉整块 480G SATA SSD（APFS / GUID 分区图，单 macOS），再回到主界面选 **安装 macOS Monterey**。
 5. 若黑屏/卡住：先确认 U 盘 EFI 已经是 N95 专用版（含 WhateverXe 0.9.0、Lilu 1.7.2、AMFIAnchor 0.1.2 + Injector，且无 WhateverGreen，`boot-args=-allow3d -disablegfxfirmware`、`csr-active-config=03080000`）；再确认 BIOS 已关闭 Secure Boot、DVMT 设为 96MB。
 
 ---
